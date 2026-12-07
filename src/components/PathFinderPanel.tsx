@@ -356,7 +356,7 @@ export default function PathFinderPanel({
               <NodeCombobox
                 placeholder="Starting Business Object…"
                 value={fromNode}
-                onChange={n => n.id ? setFromNode(n) : setFromNode(null)}
+                onChange={n => { if (n.id) { setFromNode(n); onSelectNode(n.id); } else { setFromNode(null); } }}
               />
             </div>
 
