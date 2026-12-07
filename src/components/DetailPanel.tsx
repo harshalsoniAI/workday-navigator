@@ -21,16 +21,6 @@ interface DetailPanelProps {
   onBreadcrumbNav?: (id: string) => void;
 }
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.05 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 8 },
-  show: { opacity: 1, y: 0 },
-};
-
 function StatCard({ value, label, icon: Icon }: { value: number; label: string; icon: React.ElementType }) {
   return (
     <div className="flex flex-col items-center gap-1 rounded-lg bg-secondary/60 p-3">
@@ -65,10 +55,8 @@ function FieldCard({
     : null;
 
   return (
-    <motion.div
-      variants={itemVariants}
-      className="rounded-lg border border-border bg-card p-3 text-sm hover:border-primary/20 transition-colors"
-    >
+    // content-visibility: the browser skips drawing cards that are scrolled out of view
+    <div className="rounded-lg border border-border bg-card p-3 text-sm hover:border-primary/20 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_66px]">
       <div className="flex items-start justify-between gap-2">
         <span className="font-medium text-foreground leading-tight">{field.name}</span>
         <span className="shrink-0 rounded-md bg-secondary px-2 py-0.5 text-[10px] font-semibold text-secondary-foreground">
@@ -89,7 +77,7 @@ function FieldCard({
           </button>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -299,12 +287,7 @@ export default function DetailPanel({
               <Skeleton className="h-16 rounded-lg" />
             </div>
           ) : (
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="show"
-              className="space-y-2"
-            >
+            <div className="space-y-2">
               {filteredFields.map((field) => (
                 <FieldCard
                   key={field.id}
@@ -318,7 +301,7 @@ export default function DetailPanel({
                   <p className="text-xs text-muted-foreground">No fields match your filter.</p>
                 </div>
               )}
-            </motion.div>
+            </div>
           )}
         </ScrollArea>
       </motion.div>
