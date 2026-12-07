@@ -62,36 +62,50 @@ export async function getBusinessObjectEdgesTouching(
   const unique = [...new Set(objectNames)].filter(Boolean)
   if (!unique.length) return []
 
-  const [{ data: fromSource, error: err1 }, { data: fromTarget, error: err2 }] =
-    await Promise.all([
+  const touching = (column: 'source' | 'target') =>
+    fetchAllRows<BusinessObjectEdgeRow>((from, to) =>
       supabase
         .from('business_object_edges')
         .select('*')
-        .in('source', unique),
-      supabase
-        .from('business_object_edges')
-        .select('*')
-        .in('target', unique),
-    ])
+        .in(column, unique)
+        .order('source', { ascending: true })
+        .order('target', { ascending: true })
+        .range(from, to)
+    )
 
-  if (err1) throw err1
-  if (err2) throw err2
+  const [fromSource, fromTarget] = await Promise.all([touching('source'), touching('target')])
+  return dedupeEdgeRows([...fromSource, ...fromTarget])
+}
 
-  const merged = [...(fromSource || []), ...(fromTarget || [])] as BusinessObjectEdgeRow[]
-  return dedupeEdgeRows(merged)
+// Supabase returns at most this many rows per request, without saying it cut any off.
+const PAGE_SIZE = 1000
+
+/** Requests page after page until a short one. The query needs a fixed order. */
+async function fetchAllRows<T>(
+  fetchPage: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>
+): Promise<T[]> {
+  const rows: T[] = []
+
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await fetchPage(from, from + PAGE_SIZE - 1)
+    if (error) throw error
+    const page = (data || []) as T[]
+    rows.push(...page)
+    if (page.length < PAGE_SIZE) return rows
+  }
 }
 
 export async function getBusinessObjectFields(
   businessObjectName: string
 ): Promise<BusinessObjectFieldRow[]> {
-  const { data, error } = await supabase
-    .from('business_object_fields')
-    .select('*')
-    .eq('business_object_name', businessObjectName)
-    .order('field', { ascending: true })
-
-  if (error) throw error
-  return (data || []) as BusinessObjectFieldRow[]
+  return fetchAllRows<BusinessObjectFieldRow>((from, to) =>
+    supabase
+      .from('business_object_fields')
+      .select('*')
+      .eq('business_object_name', businessObjectName)
+      .order('field', { ascending: true })
+      .range(from, to)
+  )
 }
 
 export async function searchBusinessObjects(
