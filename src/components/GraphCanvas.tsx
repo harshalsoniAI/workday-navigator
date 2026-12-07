@@ -40,7 +40,7 @@ interface MinimapState {
 }
 
 const CATEGORY_COLORS: Record<string, { fill: string; stroke: string }> = {
-  HCM: { fill: "hsl(234, 89%, 96%)", stroke: "hsl(234, 89%, 60%)" },
+  HCM: { fill: "hsl(33, 97%, 95%)", stroke: "hsl(33, 97%, 59%)" },
   Payroll: { fill: "hsl(160, 70%, 95%)", stroke: "hsl(160, 70%, 42%)" },
   Benefits: { fill: "hsl(280, 65%, 95%)", stroke: "hsl(280, 65%, 55%)" },
   Finance: { fill: "hsl(35, 90%, 95%)", stroke: "hsl(35, 90%, 50%)" },
@@ -48,7 +48,7 @@ const CATEGORY_COLORS: Record<string, { fill: string; stroke: string }> = {
 };
 
 const DARK_CATEGORY_COLORS: Record<string, { fill: string; stroke: string }> = {
-  HCM: { fill: "hsl(234, 60%, 20%)", stroke: "hsl(234, 89%, 65%)" },
+  HCM: { fill: "hsl(33, 50%, 18%)", stroke: "hsl(33, 97%, 59%)" },
   Payroll: { fill: "hsl(160, 50%, 18%)", stroke: "hsl(160, 70%, 48%)" },
   Benefits: { fill: "hsl(280, 45%, 20%)", stroke: "hsl(280, 65%, 62%)" },
   Finance: { fill: "hsl(35, 60%, 18%)", stroke: "hsl(35, 90%, 56%)" },
@@ -59,6 +59,10 @@ function getCategoryColors(category: string, isDark: boolean) {
   const map = isDark ? DARK_CATEGORY_COLORS : CATEGORY_COLORS;
   return map[category] || (isDark ? DARK_CATEGORY_COLORS.HCM : CATEGORY_COLORS.HCM);
 }
+
+// myWeekend.ca brand colors for text drawn on the canvas
+const BRAND_NAVY = "hsl(202, 58%, 20%)";
+const BRAND_ORANGE_TEXT = "hsl(28, 92%, 36%)";
 
 const BASE_RADIUS = 50;
 const SELECTED_RADIUS = 58;
@@ -239,10 +243,11 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     const nodeUnselectedFill = isDark ? "hsl(224, 25%, 15%)" : "#ffffff";
     const nodeTextColor = isDark ? "hsl(220, 20%, 90%)" : "hsl(224, 30%, 18%)";
     const edgeBaseColor = isDark ? "hsl(220, 20%, 25%)" : "hsl(220, 14%, 87%)";
-    const edgeHighlightColor = "hsl(234, 89%, 70%)";
-    const pathEdgeColor = "hsl(35, 90%, 52%)";
-    const labelTextPathColor = "hsl(35, 80%, 40%)";
-    const labelTextHighlightColor = "hsl(234, 60%, 55%)";
+    const edgeHighlightColor = "hsl(33, 97%, 59%)";
+    // Teal, so a found path stands apart from the orange selection
+    const pathEdgeColor = isDark ? "hsl(185, 70%, 45%)" : "hsl(185, 97%, 25%)";
+    const labelTextPathColor = pathEdgeColor;
+    const labelTextHighlightColor = isDark ? "hsl(33, 97%, 64%)" : BRAND_ORANGE_TEXT;
     const nodeBorderUnselected = isDark ? "hsl(224, 20%, 30%)" : "hsl(220, 16%, 88%)";
     const loadingTextColor = isDark ? "hsl(220, 10%, 50%)" : "hsl(220, 10%, 60%)";
 
@@ -360,7 +365,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       if (dimmed) ctx.globalAlpha = 0.35;
 
       ctx.shadowColor = isSelected
-        ? "hsla(234, 89%, 55%, 0.3)"
+        ? "hsla(33, 97%, 50%, 0.4)"
         : isHovered
         ? isDark ? "hsla(0, 0%, 0%, 0.3)" : "hsla(0, 0%, 0%, 0.1)"
         : isDark ? "hsla(0, 0%, 0%, 0.2)" : "hsla(0, 0%, 0%, 0.06)";
@@ -395,7 +400,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       ctx.textBaseline = "middle";
 
       ctx.font = `600 ${isSelected ? 12 : 11}px Inter, sans-serif`;
-      ctx.fillStyle = isSelected ? "#ffffff" : nodeTextColor;
+      ctx.fillStyle = isSelected ? BRAND_NAVY : nodeTextColor;
       const words = n.node.name.split(" ");
       if (words.length > 1 && ctx.measureText(n.node.name).width > r * 1.5) {
         ctx.fillText(words[0], n.x, n.y - 7);
@@ -405,7 +410,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       }
 
       ctx.font = `500 8px Inter, sans-serif`;
-      ctx.fillStyle = isSelected ? "hsla(0, 0%, 100%, 0.75)" : colors.stroke;
+      ctx.fillStyle = isSelected ? BRAND_NAVY : isDark ? colors.stroke : BRAND_ORANGE_TEXT;
       const catY = words.length > 1 && ctx.measureText(n.node.name).width > r ? n.y + 22 : n.y + 14;
       ctx.fillText(n.node.category, n.x, catY);
 
@@ -469,7 +474,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
           ctx.beginPath();
           ctx.arc(nx, ny, n.id === selectedNodeId ? 3.5 : 2, 0, 2 * Math.PI);
           ctx.fillStyle = n.id === selectedNodeId
-            ? "hsl(234, 89%, 60%)"
+            ? "hsl(28, 92%, 50%)"
             : isDark ? "hsl(220, 20%, 45%)" : "hsl(220, 14%, 65%)";
           ctx.fill();
         });
@@ -479,7 +484,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
         const vpRight = ((w - panRef.current.x) / scaleRef.current) * mmScale + mmOffX;
         const vpBottom = ((h - panRef.current.y) / scaleRef.current) * mmScale + mmOffY;
 
-        ctx.strokeStyle = isDark ? "hsla(234, 89%, 65%, 0.75)" : "hsla(234, 89%, 55%, 0.65)";
+        ctx.strokeStyle = isDark ? "hsla(33, 97%, 64%, 0.8)" : "hsla(28, 92%, 45%, 0.75)";
         ctx.lineWidth = 1.5;
         ctx.setLineDash([3, 2]);
         ctx.strokeRect(vpLeft, vpTop, vpRight - vpLeft, vpBottom - vpTop);

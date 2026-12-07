@@ -15,8 +15,10 @@
     --popover: 0 0% 100%;
     --popover-foreground: 224 30% 15%;
 
-    --primary: 234 89% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 33 97% 59%;
+    --primary-foreground: 202 58% 20%;
+    /* Darker shade for orange text, so it stays readable */
+    --primary-text: 28 92% 36%;
 
     --secondary: 220 20% 94%;
     --secondary-foreground: 224 30% 20%;
@@ -24,24 +26,24 @@
     --muted: 220 14% 92%;
     --muted-foreground: 220 10% 46%;
 
-    --accent: 234 89% 95%;
-    --accent-foreground: 234 89% 40%;
+    --accent: 33 97% 93%;
+    --accent-foreground: 28 92% 34%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 220 16% 90%;
     --input: 220 16% 90%;
-    --ring: 234 89% 60%;
+    --ring: 33 97% 59%;
 
     --radius: 0.75rem;
 
-    --graph-node: 234 89% 60%;
-    --graph-node-selected: 234 89% 50%;
+    --graph-node: 33 97% 59%;
+    --graph-node-selected: 28 92% 50%;
     --graph-edge: 220 14% 82%;
     --graph-canvas: 220 20% 98.5%;
 
-    --node-hcm: 234 89% 60%;
+    --node-hcm: 33 97% 59%;
     --node-payroll: 160 70% 42%;
     --node-benefits: 280 65% 55%;
     --node-finance: 35 90% 50%;
@@ -49,12 +51,12 @@
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 224 30% 15%;
-    --sidebar-primary: 234 89% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 234 89% 95%;
-    --sidebar-accent-foreground: 234 89% 40%;
+    --sidebar-primary: 33 97% 59%;
+    --sidebar-primary-foreground: 202 58% 20%;
+    --sidebar-accent: 33 97% 93%;
+    --sidebar-accent-foreground: 28 92% 34%;
     --sidebar-border: 220 16% 90%;
-    --sidebar-ring: 234 89% 60%;
+    --sidebar-ring: 33 97% 59%;
   }
 
   .dark {
@@ -67,8 +69,10 @@
     --popover: 224 25% 13%;
     --popover-foreground: 220 20% 90%;
 
-    --primary: 234 89% 65%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 33 97% 59%;
+    --primary-foreground: 202 58% 20%;
+    /* Darker shade for orange text, so it stays readable */
+    --primary-text: 33 97% 64%;
 
     --secondary: 224 20% 18%;
     --secondary-foreground: 220 20% 80%;
@@ -76,22 +80,22 @@
     --muted: 224 20% 18%;
     --muted-foreground: 220 12% 55%;
 
-    --accent: 234 60% 20%;
-    --accent-foreground: 234 89% 75%;
+    --accent: 33 50% 18%;
+    --accent-foreground: 33 97% 70%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 224 20% 22%;
     --input: 224 20% 22%;
-    --ring: 234 89% 65%;
+    --ring: 33 97% 59%;
 
-    --graph-node: 234 89% 65%;
-    --graph-node-selected: 234 89% 55%;
+    --graph-node: 33 97% 59%;
+    --graph-node-selected: 28 92% 50%;
     --graph-edge: 224 20% 30%;
     --graph-canvas: 224 30% 8%;
 
-    --node-hcm: 234 89% 65%;
+    --node-hcm: 33 97% 59%;
     --node-payroll: 160 70% 48%;
     --node-benefits: 280 65% 62%;
     --node-finance: 35 90% 56%;
@@ -99,12 +103,12 @@
 
     --sidebar-background: 224 25% 13%;
     --sidebar-foreground: 220 20% 90%;
-    --sidebar-primary: 234 89% 65%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 234 60% 20%;
-    --sidebar-accent-foreground: 234 89% 75%;
+    --sidebar-primary: 33 97% 59%;
+    --sidebar-primary-foreground: 202 58% 20%;
+    --sidebar-accent: 33 50% 18%;
+    --sidebar-accent-foreground: 33 97% 70%;
     --sidebar-border: 224 20% 22%;
-    --sidebar-ring: 234 89% 65%;
+    --sidebar-ring: 33 97% 59%;
   }
 }
 
