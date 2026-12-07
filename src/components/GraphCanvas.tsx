@@ -4,6 +4,7 @@ import type {
   BusinessObjectNode,
 } from "@/types/businessObject";
 import { getPathEdgeKeys } from "@/lib/pathFinder";
+import { stepPhysics } from "@/lib/graphPhysics";
 
 export interface GraphCanvasHandle {
   fitToScreen(): void;
@@ -213,53 +214,9 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
    * Returns kinetic energy of the system.
    */
   const simulatePhysics = useCallback((): number => {
-    const layout = layoutRef.current;
-    const damping = 0.82;
-    const repulsion = 10000;
-    const springK = 0.008;
-    const springLength = 200;
-
-    layout.forEach((n) => { n.vx *= damping; n.vy *= damping; });
-
-    for (let i = 0; i < layout.length; i++) {
-      for (let j = i + 1; j < layout.length; j++) {
-        const a = layout[i], b = layout[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 1);
-        const force = repulsion / (dist * dist);
-        const fx = (dx / dist) * force, fy = (dy / dist) * force;
-        a.vx -= fx; a.vy -= fy;
-        b.vx += fx; b.vy += fy;
-      }
-    }
-
-    edges.forEach((e) => {
-      const a = getLayoutNode(e.source);
-      const b = getLayoutNode(e.target);
-      if (!a || !b) return;
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 1);
-      const force = springK * (dist - springLength);
-      const fx = (dx / dist) * force, fy = (dy / dist) * force;
-      a.vx += fx; a.vy += fy;
-      b.vx -= fx; b.vy -= fy;
-    });
-
-    const cx = sizeRef.current.w / 2, cy = sizeRef.current.h / 2;
-    layout.forEach((n) => {
-      n.vx += (cx - n.x) * 0.003;
-      n.vy += (cy - n.y) * 0.003;
-    });
-
-    let energy = 0;
-    layout.forEach((n) => {
-      if (n.id === dragging) return;
-      n.x += n.vx;
-      n.y += n.vy;
-      energy += n.vx * n.vx + n.vy * n.vy;
-    });
-    return energy;
-  }, [edges, getLayoutNode, dragging]);
+    const center = { x: sizeRef.current.w / 2, y: sizeRef.current.h / 2 };
+    return stepPhysics(layoutRef.current, edges, center, dragging);
+  }, [edges, dragging]);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
