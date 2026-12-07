@@ -222,7 +222,7 @@ function ReportStep({
                         onChange={() => onToggleField(f.id, f.name)}
                         className="accent-primary w-3 h-3"
                       />
-                      <span className="text-xs text-foreground flex-1 truncate">{f.name}</span>
+                      <span className="text-xs text-foreground flex-1 truncate" title={f.name}>{f.name}</span>
                       <span className="text-[10px] text-muted-foreground shrink-0">{f.report_field_type}</span>
                     </label>
                   ))}
@@ -349,7 +349,8 @@ export default function PathFinderPanel({
         </TabsList>
 
         {/* ── Find Path tab ── */}
-        <TabsContent value="finder" className="flex-1 flex flex-col min-h-0 mt-0">
+        {/* `flex` overrides the hidden attribute, so hide the inactive tab explicitly */}
+        <TabsContent value="finder" className="flex-1 flex flex-col min-h-0 mt-0 data-[state=inactive]:hidden">
           <div className="p-5 space-y-3 border-b border-border">
             <div className="space-y-1.5">
               <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">From</label>
@@ -448,7 +449,7 @@ export default function PathFinderPanel({
         </TabsContent>
 
         {/* ── Report Builder tab ── */}
-        <TabsContent value="report" className="flex-1 flex flex-col min-h-0 mt-0">
+        <TabsContent value="report" className="flex-1 flex flex-col min-h-0 mt-0 data-[state=inactive]:hidden">
           {pathIds ? (
             <>
               <div className="px-5 py-3 border-b border-border flex items-center justify-between">
@@ -465,7 +466,8 @@ export default function PathFinderPanel({
                 </Button>
               </div>
 
-              <ScrollArea className="flex-1 p-5">
+              {/* ScrollArea wraps content in a table box, which lets long field names push past the panel */}
+              <ScrollArea className="flex-1 p-5 [&>[data-radix-scroll-area-viewport]>div]:!block">
                 <div className="space-y-2">
                   <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-3">
                     Expand each object to select report fields
