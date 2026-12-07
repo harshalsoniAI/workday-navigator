@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .env.local
 .env
+
+# Graphify output (rebuild with: graphify update .)
+graphify-out/
